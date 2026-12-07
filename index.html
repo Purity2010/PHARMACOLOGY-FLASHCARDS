@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purity Tutoring Services | NCLEX-RN/PN Pharmacology Flashcards</title>
+<style>
+:root{
+  --navy:#12305c; --navy2:#1d4580; --teal:#0f7f7a; --gold:#c8931e; --red:#b3261e;
+  --bg:#f3f6fb; --card:#ffffff; --ink:#1d2433; --muted:#556072; --line:#d7deea;
+  --good:#1e7d45; --warn:#a85d00;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+
+/* Header */
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(18,48,92,.18)}
+.logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.logo span{color:var(--navy);font-weight:800;font-size:19px;letter-spacing:.5px}
+.brand{flex:1;min-width:240px}
+.brand .b1{font-size:19px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.brand .b2{font-size:18px;color:#ffe3a3;font-weight:600}
+.brand .b3{font-size:17px;color:#dbe6f7}
+.hdr-stats{font-size:17px;text-align:right;color:#dbe6f7}
+.hdr-stats b{color:#fff}
+
+/* Tabs and controls */
+.tabs{display:flex;gap:8px;margin:16px 0 10px;flex-wrap:wrap}
+.tab{border:2px solid var(--navy);background:#fff;color:var(--navy);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.tab.active{background:var(--navy);color:#fff}
+.controls{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls input[type=search]{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.controls select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+.btn{border:none;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:700;background:#e8eef8;color:var(--navy)}
+.btn:hover{filter:brightness(.96)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.good{background:var(--good);color:#fff}
+.btn.warn{background:var(--warn);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.flash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.chk{display:flex;align-items:center;gap:6px;font-size:17px;color:var(--muted);cursor:pointer}
+
+/* Progress */
+.progress{margin:12px 0 6px;display:flex;align-items:center;gap:12px;font-size:17px;color:var(--muted);flex-wrap:wrap}
+.bar{flex:1;min-width:160px;height:10px;background:#dfe6f2;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--good));width:0}
+
+/* Flashcard */
+.stage{perspective:1400px;margin:10px 0}
+.flash{position:relative;width:100%;min-height:400px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s ease;border:none;background:none;padding:0;text-align:left;display:block}
+.flash.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 26px rgba(18,48,92,.12);padding:22px 26px;display:flex;flex-direction:column;overflow:auto}
+.front{border-top:8px solid var(--navy)}
+.back{transform:rotateY(180deg);border-top:8px solid var(--teal)}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:17px;color:var(--muted)}
+.sys{font-weight:700;color:var(--navy)}
+.front .center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:10px 0}
+.qlabel{font-size:17px;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);font-weight:800}
+.qmain{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:.3px}
+.qsub{font-size:18px;color:var(--muted)}
+.hint{font-size:17px;color:var(--muted);text-align:center}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.badge{font-size:17px;font-weight:700;padding:2px 10px;border-radius:99px;border:1.5px solid}
+.badge.H{color:var(--red);border-color:var(--red);background:#fdeceb}
+.badge.N{color:var(--warn);border-color:var(--warn);background:#fff4e5}
+.badge.W{color:#6b1d8a;border-color:#6b1d8a;background:#f5ebfa}
+.back h3{margin:6px 0 10px;font-size:19px;color:var(--navy)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-of-type{border-bottom:none}
+.row .k{font-weight:800;color:var(--teal);font-size:17px;text-transform:uppercase;letter-spacing:.6px}
+.row .v{font-size:18px}
+.pearl{margin-top:10px;background:#fff8e6;border-left:6px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:18px}
+.pearl b{color:#7a5300}
+.druglist{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.druglist span{background:#e9f4f3;color:#0b5c58;border:1px solid #bfe0dd;border-radius:10px;padding:4px 10px;font-size:18px;font-weight:600}
+
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.counter{font-size:18px;font-weight:700;color:var(--navy);align-self:center;min-width:110px;text-align:center}
+.keys{font-size:17px;color:var(--muted);text-align:center}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+
+/* List view */
+#listView{display:none;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:17px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-size:17px;position:sticky;top:0}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fd}
+td.nm{font-weight:800;color:var(--navy)}
+
+.legend{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:16px;font-size:17px;color:var(--muted)}
+.legend .badge{margin-right:4px}
+footer{margin:18px 0 8px;text-align:center;font-size:17px;color:var(--muted)}
+footer .disc{background:#fdeceb;color:var(--red);border:1px solid #f3c2be;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:600}
+
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:2px}
+  .flash{min-height:470px}
+  .hdr-stats{text-align:left}
+}
+@media print{
+  header,.tabs,.controls,.progress,.stage,.nav,.keys{display:none!important}
+  #listView{display:block!important}
+  body{background:#fff}
+  th{position:static}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo" aria-hidden="true"><span>PTS</span></div>
+  <div class="brand">
+    <div class="b1">Purity Tutoring Services</div>
+    <div class="b2">NCLEX-RN/PN Pharmacology Flashcards: Common Drugs and Their Uses</div>
+    <div class="b3">Prepared by Dr. Adekemi Akinlawon</div>
+  </div>
+  <div class="hdr-stats" id="hdrStats"></div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab active" data-deck="drugs" role="tab" aria-selected="true">Drug Cards</button>
+  <button class="tab" data-deck="conds" role="tab" aria-selected="false">Condition Cards</button>
+  <button class="tab" id="listBtn">List View / Print</button>
+</div>
+
+<div class="controls">
+  <input type="search" id="search" placeholder="Search drug, class or use (e.g. beta blocker, gout)" aria-label="Search cards">
+  <select id="sysFilter" aria-label="Filter by body system"></select>
+  <select id="mode" aria-label="Study direction">
+    <option value="fwd">Front: Drug name → recall class, use and nursing point</option>
+    <option value="rev">Front: Class and use → recall drug name</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="reviewOnly"> Review pile only</label>
+  <button class="btn" id="shuffleBtn">Shuffle</button>
+  <button class="btn" id="resetBtn">Reset progress</button>
+</div>
+
+<div class="progress">
+  <span id="progText"></span>
+  <div class="bar"><i id="progBar"></i></div>
+</div>
+
+<div id="cardView">
+  <div class="stage"><button class="flash" id="flash" aria-live="polite" aria-label="Flashcard, press to flip"></button></div>
+  <div class="nav">
+    <button class="btn" id="prevBtn">◀ Previous</button>
+    <button class="btn primary" id="flipBtn">Flip</button>
+    <span class="counter" id="counter"></span>
+    <button class="btn" id="nextBtn">Next ▶</button>
+  </div>
+  <div class="nav">
+    <button class="btn good" id="knowBtn">✓ I know this</button>
+    <button class="btn warn" id="againBtn">↻ Review again</button>
+  </div>
+  <div class="keys">Keyboard: Space = flip · ← / → = previous / next · K = know · R = review again</div>
+</div>
+
+<div id="listView"></div>
+
+<div class="legend">
+  <b>Badges:</b>
+  <span class="badge H">High-Alert</span> ISMP high-alert medicine: double-check and monitor closely.
+  <span class="badge N">Not US-marketed</span> Common outside the US. The NCLEX uses US generic names, so learn the US alternative.
+  <span class="badge W">Withdrawn (US)</span> Removed from the US market.
+</div>
+
+<footer>
+  <div class="disc">For exam preparation and education only. Do not use these drugs without a prescriber's order. Always follow current drug references and facility protocols.</div>
+  © Purity Tutoring Services · Dr. Adekemi Akinlawon · +1 (281) 372-9148 · puritytutoringservices@gmail.com
+</footer>
+</div>
+
+<script>
+/* Data: [name, class, uses, NCLEX nursing point, system, flags]
+   flags: H = high-alert, N = not US-marketed, W = withdrawn in US */
+const SYS = {
+  PAIN:"Pain, Fever & Migraine", RESP:"Allergy & Respiratory", GI:"Gastrointestinal",
+  INF:"Anti-infectives", CV:"Cardiovascular & Blood", GU:"Renal & Genitourinary",
+  ENDO:"Diabetes & Endocrine", PSY:"Psychiatric & Neurologic", IMM:"Gout, Immune & Corticosteroids",
+  SKIN:"Dermatologic", VIT:"Vitamins, Minerals & Supplements"
+};
+const D = [
+/* PAIN, FEVER & MIGRAINE */
+["Paracetamol (US: Acetaminophen)","Analgesic / antipyretic","Fever; mild to moderate pain; headache","Maximum 4 g/day in healthy adults (less with liver disease or alcohol use). Overdose causes hepatotoxicity, and the antidote is acetylcysteine. Count acetaminophen in all combination products.","PAIN",""],
+["Ibuprofen","NSAID","Pain, inflammation, fever, headache","Take with food. Risks are GI bleeding, kidney injury and fluid retention. Avoid in the third trimester and use caution with anticoagulants.","PAIN",""],
+["Aspirin","Salicylate (NSAID); antiplatelet at low dose","Pain, fever; low dose prevents MI and stroke","Do not give to children or teens with viral illness (Reye syndrome). Tinnitus is a sign of toxicity. Bleeding risk; it is usually held before surgery as ordered.","PAIN",""],
+["Diclofenac","NSAID","Joint pain, inflammation, fever, kidney-stone pain","Risks are GI bleeding and cardiovascular events. Monitor renal function and BP, and take with food.","PAIN",""],
+["Naproxen","NSAID (long-acting)","Pain, fever, headache","Same NSAID precautions: GI bleeding, kidney injury, CV risk. Take with food and a full glass of water.","PAIN",""],
+["Ketorolac","NSAID (potent, parenteral or oral)","Moderate to severe short-term pain; kidney-stone colic","Total use limited to 5 days. High risk of GI bleeding and acute kidney injury. Avoid in the elderly, in renal impairment and with bleeding risk.","PAIN",""],
+["Ibuprofen + Paracetamol","Analgesic combination","Pain, fever, inflammation","Track total daily acetaminophen and apply NSAID precautions (GI and renal).","PAIN",""],
+["Paracetamol + Caffeine","Analgesic combination","Headache, body ache","Caffeine can cause insomnia, palpitations and rebound headache with overuse.","PAIN",""],
+["Aceclofenac + Paracetamol","NSAID + analgesic combination","Pain, inflammation","Aceclofenac is not US-marketed. Apply NSAID precautions and count total acetaminophen.","PAIN","N"],
+["Diclofenac + Serratiopeptidase","NSAID + proteolytic enzyme","Pain, inflammation, swelling","Serratiopeptidase is not an approved drug in the US. Apply NSAID precautions and watch for bleeding with anticoagulants.","PAIN","N"],
+["Trypsin + Chymotrypsin","Proteolytic enzymes","Swelling, inflammation","Not a US-approved oral drug. Use caution with bleeding disorders and anticoagulants.","PAIN","N"],
+["Tramadol","Opioid agonist with serotonin/norepinephrine reuptake inhibition","Moderate to severe pain","Lowers the seizure threshold. Serotonin syndrome risk with SSRIs/SNRIs. Respiratory depression. Schedule IV.","PAIN","H"],
+["Morphine","Opioid agonist","Severe pain","Check RR before giving and hold/notify if RR is below 12 (per protocol). Antidote is naloxone. Start a bowel regimen because constipation does not resolve with tolerance.","PAIN","H"],
+["Codeine","Opioid agonist; antitussive","Mild to moderate pain; cough","Contraindicated under 12 years and under 18 after tonsillectomy/adenoidectomy, because ultra-rapid metabolizers are at risk of fatal respiratory depression.","PAIN","H"],
+["Sumatriptan","Triptan (5-HT1B/1D agonist)","Acute migraine attack (abortive)","Contraindicated in CAD and uncontrolled hypertension. Chest tightness may occur. Not for prevention. Serotonin syndrome risk with SSRIs.","PAIN",""],
+["Rizatriptan","Triptan (5-HT1B/1D agonist)","Acute migraine attack (abortive)","Same as sumatriptan: avoid in CAD and uncontrolled HTN, do not use within 24 h of an ergot, and take at migraine onset.","PAIN",""],
+["Topiramate","Anticonvulsant","Migraine prevention; epilepsy","Increase fluids because of kidney-stone risk. Can cause cognitive slowing and metabolic acidosis, and it may reduce oral contraceptive effectiveness.","PAIN",""],
+
+/* ALLERGY & RESPIRATORY */
+["Cetirizine","Antihistamine (2nd-gen H1 blocker)","Allergy, itching, sneezing, urticaria, common cold symptoms","Less sedating than 1st-gen, but some drowsiness is possible. Avoid alcohol.","RESP",""],
+["Levocetirizine","Antihistamine (2nd-gen H1 blocker)","Allergic rhinitis, skin allergies, urticaria","Usually taken in the evening. Adjust the dose in renal impairment.","RESP",""],
+["Loratadine","Antihistamine (2nd-gen H1 blocker)","Allergic rhinitis, urticaria, cold symptoms","Generally non-sedating, given once daily.","RESP",""],
+["Fexofenadine","Antihistamine (2nd-gen H1 blocker)","Allergy, hay fever, urticaria","Take with water. Grapefruit, orange and apple juice reduce absorption. Separate from Al/Mg antacids.","RESP",""],
+["Hydroxyzine","Antihistamine (1st-gen H1 blocker)","Allergy, itching, anxiety","Sedating and anticholinergic. Fall risk in older adults (Beers list), and it may prolong QT.","RESP",""],
+["Chlorpheniramine","Antihistamine (1st-gen H1 blocker)","Common cold, allergy","Sedation and anticholinergic effects (dry mouth, urinary retention). Avoid with glaucoma and BPH.","RESP",""],
+["Phenylephrine","Alpha-1 agonist decongestant","Nasal congestion (common cold)","Avoid in uncontrolled hypertension, heart disease and with MAOIs. Can raise BP.","RESP",""],
+["Dextromethorphan","Antitussive (cough suppressant)","Dry, non-productive cough","Do not combine with MAOIs. Serotonin syndrome risk with SSRIs. Potential for misuse at high doses.","RESP",""],
+["Guaifenesin","Expectorant","Productive cough; thick mucus","Increase fluid intake to thin secretions. See a provider if the cough lasts more than 1 week or comes with fever.","RESP",""],
+["Ambroxol","Mucolytic","Productive cough with thick mucus","Not US-marketed. The US alternatives are guaifenesin and acetylcysteine.","RESP","N"],
+["Bromhexine","Mucolytic","Productive cough","Not US-marketed. Encourage fluids and coughing/deep breathing.","RESP","N"],
+["Acetylcysteine","Mucolytic; antidote","Thick mucus; acetaminophen (paracetamol) overdose","Has a rotten-egg odor. The inhaled form can cause bronchospasm, so keep a bronchodilator available. It is the antidote for acetaminophen toxicity.","RESP",""],
+["Saline Nasal Spray","Isotonic saline","Nasal dryness and congestion","Safe for all ages and causes no rebound congestion (unlike decongestant sprays).","RESP",""],
+["Salbutamol (US: Albuterol)","Bronchodilator, SABA (beta-2 agonist)","Asthma and COPD rescue; wheezing; bronchospasm","The rescue inhaler. Can cause tachycardia, tremor and hypokalemia. Use the bronchodilator before an inhaled steroid.","RESP",""],
+["Levosalbutamol (US: Levalbuterol)","Bronchodilator, SABA","Asthma, bronchospasm","Rescue bronchodilator with fewer cardiac effects than albuterol. Monitor HR.","RESP",""],
+["Formoterol","Bronchodilator, LABA","Asthma and COPD maintenance","Never a rescue inhaler. In asthma, it must be used with an inhaled corticosteroid.","RESP",""],
+["Tiotropium","Long-acting anticholinergic (LAMA)","COPD maintenance","Once daily, not for rescue. Causes dry mouth. HandiHaler capsules are for inhalation only and must not be swallowed. Caution in glaucoma and BPH.","RESP",""],
+["Ipratropium Bromide","Short-acting anticholinergic (SAMA)","COPD, bronchospasm","Dry mouth. Avoid spraying into the eyes, which can worsen glaucoma. Often combined with albuterol.","RESP",""],
+["Theophylline","Methylxanthine bronchodilator","Asthma, COPD","Narrow therapeutic range: 10–20 mcg/mL. Toxicity causes tachycardia, nausea, restlessness and seizures. Caffeine adds to its effects, and smoking lowers levels.","RESP",""],
+["Budesonide (inhaled)","Inhaled corticosteroid","Long-term asthma control; COPD; allergic rhinitis","Not for acute attacks. Rinse the mouth after use to prevent oral thrush.","RESP",""],
+["Fluticasone","Corticosteroid (inhaled or nasal)","Asthma, allergic rhinitis","Preventer, not rescue. Rinse the mouth after inhaled use. Full effect takes days to weeks.","RESP",""],
+["Beclomethasone","Inhaled corticosteroid","Asthma, rhinitis","Rinse the mouth after use (thrush, hoarseness). Not for acute bronchospasm.","RESP",""],
+["Montelukast","Leukotriene receptor antagonist","Asthma prevention, allergic rhinitis","Taken in the evening and not for acute attacks. Boxed warning for neuropsychiatric effects (mood changes, suicidal thoughts), so report them.","RESP",""],
+["Roflumilast","PDE-4 inhibitor","Severe COPD (reduces exacerbations)","Not a bronchodilator and not for acute symptoms. Monitor weight loss and mood (depression).","RESP",""],
+
+/* GASTROINTESTINAL */
+["Omeprazole","Proton pump inhibitor (PPI)","Acid reflux, heartburn, GERD, gastritis, peptic ulcer (H. pylori regimens)","Take 30–60 min before breakfast and swallow whole. Long-term use is linked to C. difficile, low magnesium, B12 deficiency and fractures. Reduces clopidogrel effect.","GI",""],
+["Pantoprazole","Proton pump inhibitor (PPI)","Acidity, GERD, stomach ulcers, gastritis","Before breakfast; do not crush delayed-release tablets. Same long-term PPI risks (C. diff, low Mg, fractures).","GI",""],
+["Esomeprazole","Proton pump inhibitor (PPI)","GERD, ulcers, Zollinger-Ellison syndrome","Take at least 1 h before a meal. Long-term PPI risks as above.","GI",""],
+["Rabeprazole","Proton pump inhibitor (PPI)","GERD, acidity, ulcer, gastritis","Swallow whole. Same PPI precautions.","GI",""],
+["PPI + Domperidone (Omeprazole/Pantoprazole + Domperidone)","PPI + prokinetic","GERD, acidity, nausea","Domperidone is not US-approved and carries QT/arrhythmia risk. Take before meals.","GI","N"],
+["Famotidine","H2 receptor blocker","Acidity, peptic ulcer, GERD, gastritis","Adjust the dose in renal impairment. Can cause confusion in older adults.","GI",""],
+["Ranitidine","H2 receptor blocker","Acidity, peptic ulcer","Withdrawn from the US market in 2020 because of NDMA contamination. Famotidine is the US alternative.","GI","W"],
+["Sucralfate","Gastric protectant (mucosal barrier)","Peptic ulcer, gastritis","Give 1 h before meals and at bedtime. Separate from other drugs by 2 h. Causes constipation.","GI",""],
+["Misoprostol","Prostaglandin E1 analog","Prevention of NSAID-induced ulcers","Contraindicated in pregnancy because it causes uterine contractions and abortion. Diarrhea is common.","GI",""],
+["Antacid (Al + Mg hydroxide, e.g., Gelusil/Digene)","Antacid","Acidity, indigestion, heartburn","Separate from other medicines by 1–2 h. Mg causes diarrhea and Al causes constipation. Caution in renal failure.","GI",""],
+["Magnesium Hydroxide","Antacid / osmotic laxative","Acidity, heartburn, constipation","Causes diarrhea. Avoid in renal failure because of hypermagnesemia risk.","GI",""],
+["Aluminium Hydroxide","Antacid; phosphate binder","Acidity, heartburn","Causes constipation and can cause hypophosphatemia. Used as a phosphate binder in CKD.","GI",""],
+["Ondansetron","Antiemetic (5-HT3 blocker)","Nausea and vomiting (chemotherapy, post-op)","Can prolong QT, so monitor ECG in at-risk patients. Headache and constipation are common.","GI",""],
+["Granisetron","Antiemetic (5-HT3 blocker)","Chemotherapy-induced nausea","Give before chemotherapy. QT prolongation and constipation.","GI",""],
+["Domperidone","Prokinetic (dopamine antagonist)","Nausea, bloating","Not US-approved. QT prolongation and arrhythmia risk.","GI","N"],
+["Metoclopramide","Prokinetic / antiemetic (dopamine antagonist)","Nausea, vomiting, acid reflux, gastroparesis","Boxed warning for tardive dyskinesia, so avoid use beyond 12 weeks. Report involuntary movements (EPS). Contraindicated in GI obstruction.","GI",""],
+["Itopride","Prokinetic","Dyspepsia, bloating, gastric emptying, GERD","Not US-marketed. Take before meals.","GI","N"],
+["ORS (Oral Rehydration Salts)","Rehydration solution","Dehydration from diarrhea or vomiting","Give small, frequent sips. Monitor I&O, daily weight, mucous membranes and urine output. First-line for mild to moderate dehydration.","GI",""],
+["Loperamide","Antidiarrheal (opioid receptor agonist, gut)","Diarrhea; IBS with diarrhea","Avoid with bloody diarrhea, fever or C. difficile, and in children under 2. High doses can cause cardiac arrhythmias.","GI",""],
+["Racecadotril","Antisecretory antidiarrheal","Acute diarrhea","Not US-marketed. Use alongside ORS, not instead of it.","GI","N"],
+["Zinc (Tablets / Zinc Sulphate)","Zinc supplement","Diarrhea recovery (especially in children); zinc deficiency; immunity","WHO recommends zinc for 10–14 days plus ORS in childhood diarrhea. May cause GI upset. Separate from quinolones and tetracyclines.","GI",""],
+["Probiotics (Saccharomyces boulardii)","Probiotic","Diarrhea, gut health, antibiotic-associated diarrhea","Avoid in severely immunocompromised patients and those with central lines (fungemia risk).","GI",""],
+["Simethicone","Antiflatulent","Gas, bloating, colic pain","Not absorbed and very safe. Chew tablets well.","GI",""],
+["Drotaverine","Antispasmodic","Stomach cramps, colic pain","Not US-marketed. Report severe or persistent abdominal pain.","GI","N"],
+["Hyoscine Butylbromide","Antispasmodic (antimuscarinic)","Spasmodic abdominal pain, colic","Anticholinergic effects: dry mouth, urinary retention, tachycardia. Avoid in glaucoma.","GI",""],
+["Dicyclomine (Dicycloverine)","Anticholinergic antispasmodic","IBS cramping","Take before meals. Anticholinergic effects; avoid in glaucoma and urinary retention.","GI",""],
+["Mebeverine","Antispasmodic (smooth muscle relaxant)","IBS","Not US-marketed. Take about 20 min before meals.","GI","N"],
+["Lactulose","Osmotic laxative; ammonia reducer","Constipation; hepatic encephalopathy (liver disease)","In hepatic encephalopathy, titrate to 2–3 soft stools per day and monitor ammonia and mental status. Excess diarrhea causes hypokalemia and dehydration.","GI",""],
+["Bisacodyl","Stimulant laxative","Constipation","Do not crush. Do not take within 1 h of antacids or milk (destroys the enteric coat). Causes cramping.","GI",""],
+["Senna","Stimulant laxative","Constipation; opioid-induced constipation","Often paired with opioids. May cause cramping and discolored urine.","GI",""],
+["Polyethylene Glycol (PEG)","Osmotic laxative","Constipation; bowel preparation","Mix with 4–8 oz of fluid. Effect in 1–3 days. Monitor fluid and electrolytes with bowel prep.","GI",""],
+["Psyllium Husk","Bulk-forming laxative","Constipation, bowel regularity","Mix with a full glass of water and drink immediately, because it can obstruct otherwise. Separate from other medicines.","GI",""],
+["Docusate","Stool softener","Constipation; prevents straining","Useful after MI, after surgery and postpartum to avoid straining (Valsalva).","GI",""],
+["Mesalamine","Aminosalicylate (5-ASA)","Ulcerative colitis","Swallow whole. Monitor renal function. Report fever or worsening bloody diarrhea.","GI",""],
+["Sulfasalazine","Aminosalicylate / DMARD","Rheumatoid arthritis, ulcerative colitis","Turns urine and skin orange-yellow. Avoid with sulfa allergy. Encourage fluids, give folic acid, and monitor CBC.","GI",""],
+["Rifaximin","Antibiotic (non-absorbable)","Traveler's diarrhea, IBS-D, hepatic encephalopathy","Minimal absorption. Often given with lactulose for hepatic encephalopathy.","GI",""],
+["Bismuth Subsalicylate","Antidiarrheal; part of H. pylori regimen","Diarrhea; peptic ulcer (H. pylori)","Black tongue and stools are harmless. Contains salicylate, so avoid in children with viral illness (Reye).","GI",""],
+
+/* ANTI-INFECTIVES */
+["Amoxicillin","Penicillin antibiotic (aminopenicillin)","Bacterial infections; H. pylori regimens","Ask about penicillin allergy before the first dose. Complete the full course. Watch for rash and diarrhea.","INF",""],
+["Co-amoxiclav (US: Amoxicillin-Clavulanate)","Penicillin + beta-lactamase inhibitor","Bacterial infections","Take at the start of a meal to reduce GI upset. Diarrhea is common. Assess penicillin allergy.","INF",""],
+["Dicloxacillin","Penicillinase-resistant penicillin","Skin and soft-tissue infections","Take on an empty stomach (1 h before or 2 h after meals). Assess penicillin allergy.","INF",""],
+["Piperacillin + Tazobactam","Extended-spectrum penicillin + beta-lactamase inhibitor","Severe bacterial infections","IV only. Penicillin allergy risk. Monitor renal function and potassium, and watch for C. difficile.","INF",""],
+["Azithromycin","Macrolide antibiotic","Respiratory, skin and STIs; tonsillitis; CAP; typhoid","Can prolong QT. Separate from Al/Mg antacids. Short course (3–5 days).","INF",""],
+["Clarithromycin","Macrolide antibiotic","RTI, H. pylori, skin infection","Strong CYP3A4 inhibitor with many interactions (statins, warfarin). QT prolongation. Metallic taste.","INF",""],
+["Doxycycline","Tetracycline antibiotic","Bacterial infections, acne, malaria prophylaxis","Take with a full glass of water and stay upright 30 min (esophagitis). Photosensitivity. Avoid in pregnancy and children under 8 (tooth staining). Separate from dairy, antacids and iron.","INF",""],
+["Minocycline","Tetracycline antibiotic","Acne, RTI, skin infections","Same tetracycline rules. Also causes dizziness/vertigo and skin pigmentation.","INF",""],
+["Metronidazole","Nitroimidazole antibacterial / antiprotozoal","Amoebic infection; anaerobic infections; C. diff; trichomoniasis","No alcohol during therapy and for 3 days after (disulfiram-like reaction). Metallic taste and dark urine.","INF",""],
+["Ciprofloxacin","Fluoroquinolone antibiotic","UTI, RTI, diarrhea, typhoid","Boxed warning for tendon rupture (higher risk in older adults and with steroids). Avoid in myasthenia gravis. Separate from dairy, antacids and iron. Photosensitivity and QT prolongation.","INF",""],
+["Levofloxacin","Fluoroquinolone antibiotic","RTI, UTI, sinusitis, pneumonia","Same fluoroquinolone precautions: tendon rupture, QT, dysglycemia, neuropathy.","INF",""],
+["Ofloxacin","Fluoroquinolone antibiotic","UTI, RTI, ear and skin infections","Fluoroquinolone precautions. The otic/ophthalmic forms are commonly used in the US.","INF",""],
+["Norfloxacin","Fluoroquinolone antibiotic","UTI, diarrhea, typhoid","Discontinued in the US. Same fluoroquinolone precautions.","INF","W"],
+["Cefixime","Cephalosporin (3rd gen, oral)","Bacterial infections (UTI, typhoid, gonorrhea)","Low cross-allergy with penicillin, but ask about anaphylaxis history. Watch for diarrhea and C. diff.","INF",""],
+["Cefuroxime","Cephalosporin (2nd gen)","Respiratory and urinary infections","Oral tablets are taken with food. Watch for allergy and C. diff.","INF",""],
+["Ceftriaxone","Cephalosporin (3rd gen, IV/IM)","Serious infections: meningitis, pneumonia, gonorrhea","Do not mix with calcium-containing IV solutions in neonates (fatal precipitates). The IM form may be reconstituted with lidocaine.","INF",""],
+["Cefoperazone + Sulbactam","Cephalosporin + beta-lactamase inhibitor","Severe bacterial infections","Not US-marketed. Disulfiram-like reaction with alcohol. Can cause vitamin K-related bleeding.","INF","N"],
+["Meropenem","Carbapenem antibiotic","Severe and resistant bacterial infections","Seizure risk. Sharply lowers valproate levels. Ask about beta-lactam allergy.","INF",""],
+["Gentamicin","Aminoglycoside antibiotic","Gram-negative bacterial infections","Nephrotoxic and ototoxic. Monitor peak/trough levels, BUN/creatinine and hearing (tinnitus, vertigo).","INF",""],
+["Amikacin","Aminoglycoside antibiotic","Severe gram-negative infections","Same as gentamicin: monitor levels, renal function and hearing. Hydrate well.","INF",""],
+["Vancomycin","Glycopeptide antibiotic","MRSA, severe gram-positive infections; oral form for C. diff","Infuse over at least 60 min to prevent infusion reaction (flushing, \"red man\"). Monitor levels per protocol, renal function and hearing.","INF",""],
+["Linezolid","Oxazolidinone antibiotic","MRSA, VRE, resistant infections","Has MAOI activity, so avoid tyramine-rich foods. Serotonin syndrome risk with SSRIs. Monitor platelets (thrombocytopenia).","INF",""],
+["Clindamycin","Lincosamide antibiotic","Anaerobic, skin and dental infections; acne","High C. difficile risk, so report watery or bloody diarrhea right away.","INF",""],
+["Nitrofurantoin","Urinary antibacterial","Uncomplicated UTI","Take with food. Turns urine brown. Avoid with significant renal impairment. Report cough or dyspnea (pulmonary reaction).","INF",""],
+["Fosfomycin","Urinary antibacterial","Uncomplicated UTI","Single-dose granules dissolved in cold water. Take right after mixing.","INF",""],
+["Fluconazole","Azole antifungal","Fungal infections; oral and vaginal candidiasis","Monitor LFTs. QT prolongation. Raises warfarin effect (INR).","INF",""],
+["Itraconazole","Azole antifungal","Fungal skin and nail infections","Boxed warning: avoid in heart failure. Many CYP3A4 interactions. Capsules are taken with food.","INF",""],
+["Ketoconazole","Azole antifungal","Fungal infections; dandruff, seborrhea (topical)","Oral form carries a hepatotoxicity boxed warning, so topical use is preferred.","INF",""],
+["Clotrimazole","Azole antifungal (topical)","Skin and vaginal fungal infections; oral thrush (troche)","Continue for the full course even after symptoms clear. Keep the area clean and dry.","INF",""],
+["Miconazole","Azole antifungal (topical)","Skin and vaginal fungal infections","Insert vaginal forms at bedtime. Can raise INR with warfarin.","INF",""],
+["Nystatin","Polyene antifungal","Oral thrush, candidiasis","Swish and swallow after meals. Remove dentures before use and clean them.","INF",""],
+["Terbinafine","Allylamine antifungal","Fungal skin and nail infections","Nail treatment takes months. Monitor LFTs. Can cause taste disturbance.","INF",""],
+["Mupirocin Ointment","Topical antibiotic","Bacterial skin infections (impetigo); nasal MRSA decolonization","Short courses only, to limit resistance. Wash hands and cover lesions.","INF",""],
+["Acyclovir","Antiviral (nucleoside analog)","Herpes simplex, varicella (chickenpox), zoster","Hydrate well to prevent crystalluria and nephrotoxicity. Infuse IV over at least 1 h.","INF",""],
+["Valacyclovir","Antiviral (acyclovir prodrug)","Herpes zoster (shingles), genital herpes","Start within 72 h of zoster rash onset. Hydrate. Antivirals do not cure herpes.","INF",""],
+["Oseltamivir","Antiviral (neuraminidase inhibitor)","Influenza treatment and prophylaxis","Most effective when started within 48 h of symptoms. Watch children for unusual behavior.","INF",""],
+["Entecavir","Antiviral","Chronic hepatitis B","Take on an empty stomach. Stopping can cause a severe hepatitis flare.","INF",""],
+["Lamivudine","Antiviral (NRTI)","Hepatitis B; HIV","Hepatitis B flare can follow discontinuation. Part of combination HIV therapy.","INF",""],
+["Tenofovir","Antiviral (NRTI)","Hepatitis B; HIV (treatment and PrEP)","Monitor renal function and bone density.","INF",""],
+["Zidovudine (AZT)","Antiviral (NRTI)","HIV; prevention of perinatal transmission","Bone marrow suppression (anemia, neutropenia), so monitor CBC.","INF",""],
+["Atovaquone (± Proguanil)","Antimalarial","Malaria treatment and prophylaxis","Take with fatty food or milk to improve absorption.","INF",""],
+["Artemether + Lumefantrine (Artemisinin-based)","Antimalarial (artemisinin combination therapy)","Malaria","Take with fatty food. QT prolongation. Complete all doses.","INF",""],
+["Chloroquine","Antimalarial (4-aminoquinoline)","Malaria (where still effective); extraintestinal amoebiasis","Retinopathy risk, so arrange eye exams. QT prolongation. Use caution with G6PD deficiency.","INF",""],
+["Primaquine","Antimalarial (8-aminoquinoline)","Malaria liver stages (vivax/ovale radical cure); gametocytocidal","Test for G6PD deficiency first (hemolysis risk). Avoid in pregnancy.","INF",""],
+["Albendazole","Anthelmintic","Intestinal worm infections; tissue parasites","Take with a fatty meal for tissue infections. Avoid in pregnancy. Monitor LFTs and CBC with long courses.","INF",""],
+["Mebendazole","Anthelmintic","Pinworm, roundworm, hookworm","Chew tablets. For pinworm, treat the whole household and stress handwashing and washing bedding.","INF",""],
+["Levamisole","Anthelmintic","Roundworm infections","Not approved for human use in the US (agranulocytosis risk).","INF","N"],
+["Ivermectin","Antiparasitic","Strongyloidiasis, scabies, lice","Take on an empty stomach with water.","INF",""],
+["Permethrin (Cream / Lotion)","Scabicide / pediculicide","Scabies, head lice","Scabies: apply from the neck down, leave on 8–14 h, then wash off. Wash bedding and clothing in hot water. Itching may last 2–4 weeks after cure.","INF",""],
+
+/* CARDIOVASCULAR & BLOOD */
+["Nitroglycerin","Nitrate vasodilator","Chest pain (angina)","SL: take 1 dose at onset. If pain is not better after 5 min, call 911; repeat every 5 min, maximum 3 doses. Headache and hypotension are expected. Never use with PDE-5 inhibitors. Store in the original dark glass bottle.","CV",""],
+["Isosorbide (Dinitrate / Mononitrate)","Long-acting nitrate","Angina prevention; heart failure","Needs a nitrate-free interval to prevent tolerance. Headache is common. No PDE-5 inhibitors.","CV",""],
+["Nicorandil","Potassium channel opener (vasodilator)","Angina","Not US-marketed. Can cause headache and mouth/GI ulceration.","CV","N"],
+["Amlodipine","Calcium channel blocker (dihydropyridine)","High blood pressure, angina","Peripheral (ankle) edema, dizziness and flushing. Change position slowly.","CV",""],
+["Nifedipine","Calcium channel blocker (dihydropyridine)","Hypertension, angina","Use extended-release and do not crush. Reflex tachycardia. Avoid grapefruit.","CV",""],
+["Losartan","ARB (angiotensin receptor blocker)","High blood pressure; kidney protection; heart failure","Can cause hyperkalemia. Contraindicated in pregnancy. Cough is less likely than with ACE inhibitors, but angioedema is still possible.","CV",""],
+["Telmisartan","ARB (angiotensin receptor blocker)","High blood pressure; nephropathy","Hyperkalemia risk and contraindicated in pregnancy. Monitor K+ and creatinine.","CV",""],
+["Enalapril","ACE inhibitor","High blood pressure, heart failure","Dry cough and angioedema (airway emergency). Can cause hyperkalemia and first-dose hypotension. Contraindicated in pregnancy.","CV",""],
+["Ramipril","ACE inhibitor","High blood pressure; heart protection; heart failure","Same ACE inhibitor precautions. Avoid potassium supplements and salt substitutes.","CV",""],
+["Propranolol","Non-selective beta blocker","High blood pressure, migraine prevention, performance anxiety, tremor","Avoid in asthma/COPD (bronchospasm). Masks hypoglycemia signs. Check HR and BP, and do not stop abruptly.","CV",""],
+["Atenolol","Cardioselective beta-1 blocker","High blood pressure, angina, arrhythmia/tachycardia","Check apical pulse and BP and hold per parameters (e.g., HR below 60). Do not stop abruptly (rebound angina).","CV",""],
+["Metoprolol","Cardioselective beta-1 blocker","Hypertension, angina, arrhythmias, heart failure (succinate)","Hold per HR/BP parameters. Taper rather than stopping abruptly. Can cause fatigue and dizziness.","CV",""],
+["Bisoprolol","Cardioselective beta-1 blocker","Heart failure, high blood pressure","Start low and titrate in HF. Monitor HR, BP and signs of worsening HF.","CV",""],
+["Carvedilol","Non-selective beta blocker + alpha-1 blocker","Heart failure, hypertension","Take with food. Orthostatic hypotension. Monitor HR and weight.","CV",""],
+["Hydrochlorothiazide","Thiazide diuretic","High blood pressure, fluid retention","Causes hypokalemia, hyperglycemia, hyperuricemia and hypercalcemia. Give in the morning. Cross-reactivity with sulfa allergy.","CV",""],
+["Chlorthalidone","Thiazide-like diuretic","High blood pressure","Long-acting. Monitor potassium, sodium and uric acid. Give in the morning.","CV",""],
+["Furosemide","Loop diuretic","Edema (HF, renal, liver), hypertension","Causes hypokalemia, which raises digoxin toxicity risk. Rapid IV push can cause ototoxicity. Weigh daily and give in the morning.","CV",""],
+["Spironolactone","Potassium-sparing diuretic (aldosterone antagonist)","Swelling, heart failure, ascites, hyperaldosteronism","Causes hyperkalemia, so avoid K+ supplements and salt substitutes. Can cause gynecomastia.","CV",""],
+["Digoxin","Cardiac glycoside","Heart failure; irregular heartbeat (AFib rate control)","Count the apical pulse for 1 full minute and hold if below 60 (adult). Therapeutic level is 0.5–2.0 ng/mL. Toxicity causes N/V, anorexia and yellow-green halos. Hypokalemia increases toxicity. Antidote is digoxin immune fab.","CV","H"],
+["Atorvastatin","Statin (HMG-CoA reductase inhibitor)","High cholesterol; heart disease prevention","Report unexplained muscle pain (rhabdomyolysis). Monitor LFTs. Avoid in pregnancy.","CV",""],
+["Rosuvastatin","Statin","High cholesterol; heart disease prevention","Report muscle pain. Can be taken any time of day. Monitor LFTs.","CV",""],
+["Simvastatin","Statin","High cholesterol","Take in the evening. Avoid grapefruit (raises myopathy risk). Report muscle pain.","CV",""],
+["Ezetimibe","Cholesterol absorption inhibitor","Hyperlipidemia","Often combined with a statin. Generally well tolerated.","CV",""],
+["Colesevelam","Bile acid sequestrant","Hyperlipidemia; type 2 diabetes (adjunct)","Constipation. Give other medicines at least 4 h before. Can reduce absorption of fat-soluble vitamins.","CV",""],
+["Clopidogrel","Antiplatelet (P2Y12 inhibitor)","Prevents MI, stroke and stent clotting","Bleeding risk. Omeprazole reduces its effect. Usually held before surgery as ordered.","CV",""],
+["Warfarin","Anticoagulant (vitamin K antagonist)","Blood thinner: AFib, DVT/PE, mechanical valves","Monitor PT/INR (goal 2–3; 2.5–3.5 for mechanical valves). Antidote is vitamin K. Keep vitamin K intake (leafy greens) consistent. Many interactions.","CV","H"],
+["Heparin","Anticoagulant","Prevents and treats blood clots","Monitor aPTT (1.5–2.5 × control). Antidote is protamine. Watch platelets (HIT). For SubQ, do not aspirate or rub the site.","CV","H"],
+["Rivaroxaban","Anticoagulant (factor Xa inhibitor)","Prevents and treats DVT/PE; AFib stroke prevention","No routine INR monitoring. Watch for bleeding. Reversal agent is andexanet alfa. Do not stop abruptly.","CV","H"],
+["Apixaban","Anticoagulant (factor Xa inhibitor)","Stroke prevention in AFib; DVT/PE","No INR needed. Bleeding precautions. Boxed warning: stopping early raises clot risk.","CV","H"],
+["Dabigatran","Anticoagulant (direct thrombin inhibitor)","Prevents blood clots and stroke","Swallow capsules whole and do not open them. Keep in the original bottle. Reversal agent is idarucizumab. GI upset.","CV","H"],
+["Sildenafil","PDE-5 inhibitor","Erectile dysfunction; pulmonary arterial hypertension","Never with nitrates (severe hypotension). An erection lasting more than 4 h is an emergency. Report sudden vision or hearing loss.","CV",""],
+["Tadalafil","PDE-5 inhibitor","Erectile dysfunction; BPH symptoms","Long-acting (up to 36 h), so no nitrates for at least 48 h after a dose. Priapism precautions as above.","CV",""],
+["Dapoxetine","Short-acting SSRI","Premature ejaculation","Not US-approved. Risk of fainting/orthostasis. Avoid with alcohol and other serotonergic drugs.","CV","N"],
+
+/* RENAL & GU */
+["Finasteride","5-alpha reductase inhibitor","Hair loss; enlarged prostate (BPH)","Pregnant women must not handle crushed or broken tablets (teratogenic). Effect takes about 6 months. Lowers PSA.","GU",""],
+["Dutasteride","5-alpha reductase inhibitor","Enlarged prostate (BPH)","Pregnant women should not handle the capsules. No blood donation until 6 months after the last dose.","GU",""],
+["Tamsulosin","Alpha-1A blocker","Urination problems from BPH; helps pass kidney stones","Orthostatic hypotension, so rise slowly. Take 30 min after the same meal daily. Tell the eye surgeon before cataract surgery (floppy iris).","GU",""],
+["Phenazopyridine","Urinary analgesic","Relieves urinary pain and burning","Turns urine orange-red and stains contact lenses. Use only up to 2 days with an antibiotic, because it does not treat infection.","GU",""],
+["Potassium Citrate","Urinary alkalinizer","Kidney stone prevention","Take with meals and swallow whole. Monitor potassium (hyperkalemia), especially in renal impairment.","GU",""],
+
+/* DIABETES & ENDOCRINE */
+["Metformin","Antidiabetic (biguanide)","Type 2 diabetes","Take with meals (GI upset). Hold for iodinated contrast and for 48 h after, until renal function is confirmed. Risk of lactic acidosis. Long-term use can lower B12.","ENDO",""],
+["Insulin (Regular)","Short-acting insulin","All types of diabetes; DKA; hyperkalemia","The only insulin given IV. Clear solution. Check glucose before giving, and know the 15-15 rule for hypoglycemia.","ENDO","H"],
+["Insulin (NPH)","Intermediate-acting insulin","All types of diabetes","Cloudy, so roll gently and do not shake. When mixing, draw clear (regular) before cloudy (NPH). Hypoglycemia risk at peak.","ENDO","H"],
+["Glimepiride","Antidiabetic (sulfonylurea)","Type 2 diabetes","Hypoglycemia risk, especially in older adults. Take with breakfast.","ENDO","H"],
+["Gliclazide","Antidiabetic (sulfonylurea)","Type 2 diabetes","Not US-marketed. Hypoglycemia risk. Glipizide is the US alternative.","ENDO","HN"],
+["Glipizide","Antidiabetic (sulfonylurea)","Type 2 diabetes","Take 30 min before breakfast. Hypoglycemia risk. Avoid skipping meals.","ENDO","H"],
+["Pioglitazone","Antidiabetic (thiazolidinedione / TZD)","Type 2 diabetes","Contraindicated in NYHA class III–IV heart failure (fluid retention). Monitor weight, edema and LFTs.","ENDO",""],
+["Sitagliptin","DPP-4 inhibitor","Type 2 diabetes","Report severe abdominal pain (pancreatitis). Low hypoglycemia risk alone. Adjust the dose for renal impairment.","ENDO",""],
+["Linagliptin","DPP-4 inhibitor","Type 2 diabetes","No renal dose adjustment needed. Pancreatitis precautions.","ENDO",""],
+["Vildagliptin","DPP-4 inhibitor","Type 2 diabetes","Not US-marketed. Monitor LFTs. Pancreatitis precautions.","ENDO","N"],
+["Empagliflozin","SGLT2 inhibitor","Type 2 diabetes, heart failure, CKD","Genital yeast infections and UTIs. Risk of euglycemic DKA. Hold 3 days before surgery. Watch hydration.","ENDO",""],
+["Dapagliflozin","SGLT2 inhibitor","Type 2 diabetes, heart failure, CKD","Same SGLT2 precautions: genital hygiene, hydration, euglycemic DKA, hold before surgery.","ENDO",""],
+["Acarbose","Alpha-glucosidase inhibitor","Type 2 diabetes","Take with the first bite of each meal. Treat hypoglycemia with glucose (dextrose), not table sugar. Flatulence is common.","ENDO",""],
+
+/* PSYCHIATRIC & NEUROLOGIC */
+["Fluoxetine","Antidepressant (SSRI)","Depression; OCD; panic; bulimia","Takes 2–6 weeks to work. Boxed warning for suicidality in under-25s. Serotonin syndrome risk. Long half-life. Take in the morning.","PSY",""],
+["Sertraline","Antidepressant (SSRI)","Anxiety and depression; PTSD; OCD","Same SSRI teaching: delayed onset, suicide monitoring, avoid MAOIs, and taper to stop.","PSY",""],
+["Escitalopram","Antidepressant (SSRI)","Depression and anxiety","SSRI precautions. Dose-related QT prolongation.","PSY",""],
+["Citalopram","Antidepressant (SSRI)","Depression","Dose-related QT prolongation (dose limits in older adults). SSRI precautions.","PSY",""],
+["Paroxetine","Antidepressant (SSRI)","Anxiety disorders and depression","Most anticholinergic SSRI. Strong discontinuation syndrome, so taper. Avoid in pregnancy.","PSY",""],
+["Venlafaxine","Antidepressant (SNRI)","Depression and anxiety","Can raise BP, so monitor it. Taper to stop (discontinuation syndrome).","PSY",""],
+["Duloxetine","Antidepressant (SNRI)","Depression; nerve (neuropathic) pain; fibromyalgia","Hepatotoxicity risk, so avoid heavy alcohol. Swallow whole. Taper to stop.","PSY",""],
+["Amitriptyline","Tricyclic antidepressant (TCA)","Depression, chronic pain, migraine prevention, IBS","Anticholinergic effects and orthostasis. Give at bedtime. Overdose is lethal (cardiac), so limit supply in patients at risk of suicide.","PSY",""],
+["Buspirone","Anxiolytic (5-HT1A partial agonist)","Generalized anxiety","Takes 2–4 weeks and is not for PRN use. No dependence or sedation. Avoid grapefruit.","PSY",""],
+["Alprazolam","Benzodiazepine","Anxiety and panic attacks","CNS depression, so avoid alcohol and opioids. Fall risk. Dependence, so taper to stop. Antidote is flumazenil.","PSY",""],
+["Diazepam","Benzodiazepine","Anxiety, muscle spasms, seizures, alcohol withdrawal","Long half-life. IV use for status epilepticus. Monitor respiration and sedation. Fall risk.","PSY",""],
+["Lorazepam","Benzodiazepine","Anxiety, insomnia, status epilepticus, alcohol withdrawal","IV lorazepam is first-line for status epilepticus. Monitor RR, BP and sedation. Antidote is flumazenil.","PSY",""],
+["Clonazepam","Benzodiazepine","Panic disorder and seizures","Sedation and dependence. Taper to stop, because abrupt withdrawal can cause seizures.","PSY",""],
+["Haloperidol","First-generation (typical) antipsychotic","Schizophrenia, acute psychosis/agitation, Tourette syndrome","EPS (treat with benztropine/diphenhydramine). Neuroleptic malignant syndrome: high fever, rigidity, altered mental status. QT prolongation.","PSY",""],
+["Risperidone","Second-generation (atypical) antipsychotic","Schizophrenia and bipolar disorder","Hyperprolactinemia, dose-related EPS and metabolic effects. Monitor weight, glucose and lipids.","PSY",""],
+["Olanzapine","Second-generation (atypical) antipsychotic","Schizophrenia and bipolar disorder","Marked weight gain and metabolic syndrome. Monitor glucose, lipids and weight. Sedating.","PSY",""],
+["Quetiapine","Second-generation (atypical) antipsychotic","Schizophrenia, bipolar disorder, adjunct for depression","Sedation, orthostasis and metabolic effects. Eye exams for cataracts.","PSY",""],
+["Aripiprazole","Atypical antipsychotic (partial dopamine agonist)","Schizophrenia, bipolar disorder, adjunct for depression","Akathisia (restlessness) is common. Lower metabolic risk. Report impulse-control problems.","PSY",""],
+["Lithium","Mood stabilizer","Bipolar disorder","Therapeutic level is 0.6–1.2 mEq/L; above 1.5 is toxic (coarse tremor, vomiting, diarrhea, confusion). Keep sodium and fluid intake steady (2–3 L/day). NSAIDs, thiazides and ACE inhibitors raise levels.","PSY",""],
+["Sodium Valproate (Valproic Acid)","Anticonvulsant / mood stabilizer","Epilepsy and bipolar disorder; migraine prevention","Hepatotoxicity and pancreatitis. Teratogenic (neural tube defects). Level 50–100 mcg/mL. Monitor LFTs and platelets.","PSY",""],
+["Levetiracetam","Anticonvulsant","Epilepsy (seizures)","Behavioral and mood changes, so monitor for suicidal thoughts. Few drug interactions. Do not stop abruptly.","PSY",""],
+["Carbamazepine","Anticonvulsant","Epilepsy, trigeminal neuralgia/nerve pain, bipolar disorder","SJS/TEN risk, so screen for HLA-B*1502 in Asian ancestry. Agranulocytosis, so monitor CBC. Level 4–12 mcg/mL. Reduces oral contraceptive effect.","PSY",""],
+["Lamotrigine","Anticonvulsant / mood stabilizer","Epilepsy and bipolar disorder","Stop and report any rash (SJS). Titrate slowly. Valproate raises lamotrigine levels.","PSY",""],
+["Pregabalin","Gabapentinoid","Nerve pain, fibromyalgia, adjunct for seizures","Dizziness, sedation and edema. Schedule V. Taper to stop.","PSY",""],
+["Gabapentin","Gabapentinoid","Nerve pain (postherpetic neuralgia) and seizures","Sedation and dizziness. Respiratory depression with opioids. Separate from antacids by 2 h.","PSY",""],
+
+/* GOUT, IMMUNE & CORTICOSTEROIDS */
+["Allopurinol","Xanthine oxidase inhibitor","Gout (high uric acid); prevents uric acid stones; tumor lysis","Not for an acute attack. Drink 2–3 L/day. Stop at the first sign of rash (SJS). HLA-B*5801 screening in at-risk groups.","IMM",""],
+["Febuxostat","Xanthine oxidase inhibitor","High uric acid (gout)","Boxed warning for CV death. Not for acute attacks. Do not combine with azathioprine or mercaptopurine.","IMM",""],
+["Colchicine","Antigout anti-inflammatory","Acute gout attacks; gout flare prevention","Diarrhea and GI upset are early signs of toxicity. CYP3A4 interactions; avoid grapefruit.","IMM",""],
+["Methotrexate","Antimetabolite / DMARD","Rheumatoid arthritis, psoriasis, certain cancers","For RA it is dosed weekly, not daily, and daily dosing errors have been fatal. Give folic acid. No alcohol. Teratogenic. Monitor CBC and LFTs.","IMM","H"],
+["Hydroxychloroquine","DMARD / antimalarial","Rheumatoid arthritis and lupus","Retinal toxicity, so arrange baseline and periodic eye exams. Take with food.","IMM",""],
+["Prednisolone / Prednisone","Systemic corticosteroid","Inflammation, allergic and autoimmune disorders, asthma","Give in the morning with food. Taper, because stopping abruptly causes adrenal crisis. Hyperglycemia, infection risk and Cushingoid effects. (Prednisone is the common US oral form.)","IMM",""],
+["Dexamethasone","Long-acting systemic corticosteroid","Severe inflammation, allergic reactions, cerebral edema, chemotherapy nausea","Monitor glucose. Infection risk and insomnia. Taper after prolonged use.","IMM",""],
+["Methylprednisolone","Systemic corticosteroid","Autoimmune diseases and inflammation; MS flares","High-dose IV pulses: monitor glucose, BP and mood. Taper as ordered.","IMM",""],
+["Hydrocortisone (systemic)","Corticosteroid (glucocorticoid + mineralocorticoid)","Adrenal insufficiency (Addison's); severe allergy","Stress-dose during illness or surgery. Never stop abruptly. Monitor sodium, potassium and glucose.","IMM",""],
+
+/* DERMATOLOGIC */
+["Hydrocortisone Cream","Topical corticosteroid (low potency)","Skin inflammation and itching","Apply a thin layer. Avoid long-term use on the face and on broken or infected skin.","SKIN",""],
+["Betamethasone Cream","Topical corticosteroid (high potency)","Skin inflammation, eczema, psoriasis","Thin layer, short courses. Skin atrophy. Avoid occlusion and large areas in children.","SKIN",""],
+["Calamine Lotion","Topical antipruritic","Itching, insect bites, chickenpox, poison ivy","Shake well. Do not apply to open wounds, eyes or mucous membranes.","SKIN",""],
+
+/* VITAMINS, MINERALS & SUPPLEMENTS */
+["Multivitamin (Tablets / Syrup)","Vitamin supplement","Vitamin deficiency support; general weakness","Products containing iron are a leading cause of fatal poisoning in children, so keep them locked away.","VIT",""],
+["Iron + Folic Acid (Ferrous Ascorbate / Carbonyl Iron)","Iron supplement","Iron-deficiency anemia; pregnancy","Best absorbed on an empty stomach with vitamin C. Black stools are expected. Use a straw for liquids (teeth staining). Separate from antacids, dairy, tetracyclines and quinolones. Constipation is common.","VIT",""],
+["Folic Acid","Vitamin B9","Folic acid deficiency; pregnancy (prevents neural tube defects)","Start before conception. Can mask B12 deficiency, so check B12 as well.","VIT",""],
+["Hydroxocobalamin (Vitamin B12 Injection)","Vitamin B12","B12 deficiency, pernicious anemia, neuropathy","Pernicious anemia (no intrinsic factor) needs lifelong injections. Watch potassium early in treatment. Also used as a cyanide antidote.","VIT",""],
+["Vitamin D3 (Cholecalciferol)","Vitamin D","Vitamin D deficiency, weak bones","Fat-soluble, so excess causes toxicity (hypercalcemia: nausea, weakness, confusion).","VIT",""],
+["Calcium (+ Vitamin D3) / Calcium Lactate","Calcium supplement","Osteoporosis, calcium deficiency, pregnancy","Separate from iron, levothyroxine, tetracyclines and quinolones. Calcium carbonate is taken with food. Constipation.","VIT",""],
+["Vitamin C (Ascorbic Acid)","Vitamin","Scurvy; antioxidant; improves iron absorption","Very high doses can cause kidney stones and GI upset.","VIT",""],
+["Vitamin B-Complex","Vitamin supplement","B-complex deficiency, weakness","Bright yellow urine from riboflavin is harmless.","VIT",""],
+["Vitamin E","Fat-soluble vitamin (antioxidant)","Antioxidant; deficiency","High doses can raise bleeding risk with anticoagulants.","VIT",""]
+];
+
+const C = [
+["Anxiety",["Alprazolam","Clonazepam","Escitalopram","Sertraline","Buspirone"],"SSRIs are first-line long-term therapy. Benzodiazepines are short-term only (dependence, falls). Buspirone takes 2–4 weeks and is not used PRN."],
+["Depression",["Fluoxetine","Sertraline","Escitalopram","Venlafaxine","Amitriptyline"],"Antidepressants take 2–6 weeks. Suicide risk can rise as energy returns, so monitor closely. Watch for serotonin syndrome and never combine with MAOIs."],
+["Common Cold",["Cetirizine","Loratadine","Phenylephrine","Chlorpheniramine","Dextromethorphan"],"Treatment is symptomatic, and antibiotics do not treat viral colds. Decongestants raise BP, and 1st-gen antihistamines sedate."],
+["Cough",["Ambroxol","Bromhexine","Guaifenesin","Dextromethorphan","Codeine"],"Expectorants work better with extra fluids. Codeine is contraindicated under 12 years. Ambroxol and bromhexine are not US-marketed."],
+["Fever",["Paracetamol (Acetaminophen)","Ibuprofen","Aspirin","Naproxen","Diclofenac"],"No aspirin for children or teens with viral illness (Reye syndrome). Acetaminophen maximum is 4 g/day for adults."],
+["Headache",["Paracetamol (Acetaminophen)","Ibuprofen","Aspirin","Naproxen","Sumatriptan"],"Using analgesics too often (more than 10–15 days/month) causes medication-overuse headache."],
+["Migraine",["Sumatriptan","Rizatriptan","Propranolol","Topiramate","Amitriptyline"],"Triptans abort an attack and are contraindicated in CAD. Propranolol, topiramate and amitriptyline are used for prevention."],
+["Hypertension",["Amlodipine","Losartan","Telmisartan","Atenolol","Hydrochlorothiazide"],"ACE inhibitors and ARBs are contraindicated in pregnancy. Teach slow position changes, and never stop beta blockers abruptly."],
+["Diabetes Type 2",["Metformin","Glimepiride","Gliclazide","Sitagliptin","Pioglitazone"],"Teach the signs of hypoglycemia and the 15-15 rule. Hold metformin for iodinated contrast. Pioglitazone is contraindicated in HF."],
+["Asthma",["Salbutamol (Albuterol)","Budesonide","Formoterol","Montelukast","Theophylline"],"SABA is the rescue inhaler. Rinse the mouth after an ICS. A LABA is never used alone in asthma. Theophylline range is 10–20 mcg/mL."],
+["COPD",["Tiotropium","Salbutamol (Albuterol)","Formoterol","Budesonide","Roflumilast"],"LAMA/LABA for maintenance and SABA for rescue. Titrate oxygen to the ordered SpO2 target (often 88–92%)."],
+["Allergy",["Cetirizine","Loratadine","Fexofenadine","Montelukast","Fluticasone"],"2nd-gen antihistamines are less sedating. Montelukast has a boxed warning for neuropsychiatric effects."],
+["Gastritis",["Omeprazole","Pantoprazole","Rabeprazole","Famotidine","Sucralfate"],"Give PPIs 30–60 min before breakfast. Avoid NSAIDs and alcohol, and test for H. pylori."],
+["GERD",["Omeprazole","Pantoprazole","Esomeprazole","Domperidone","Itopride"],"Lifestyle: elevate the head of the bed, avoid lying down 2–3 h after meals, lose weight, and avoid triggers. Domperidone and itopride are not US-marketed."],
+["Peptic Ulcer",["Omeprazole","Amoxicillin","Clarithromycin","Metronidazole","Bismuth"],"H. pylori triple or quadruple therapy: complete the full course. Bismuth causes black stools, and metronidazole means no alcohol."],
+["Constipation",["Lactulose","Bisacodyl","Senna","Psyllium","Docusate"],"Teach fluids, fiber and activity. Take bulk-forming laxatives with a full glass of water."],
+["Diarrhea",["ORS","Loperamide","Racecadotril","Zinc","Probiotics"],"ORS comes first. Avoid antimotility drugs with bloody stool or fever. Give zinc for 10–14 days in children."],
+["IBS",["Dicyclomine (Dicycloverine)","Mebeverine","Amitriptyline","Rifaximin","Loperamide"],"Give antispasmodics before meals. Rifaximin and loperamide are used for IBS with diarrhea."],
+["UTI",["Nitrofurantoin","Fosfomycin","Ciprofloxacin","Norfloxacin","Amoxicillin"],"Complete the full course and increase fluids. Nitrofurantoin turns urine brown, and phenazopyridine turns it orange."],
+["Kidney Stone",["Tamsulosin","Diclofenac","Ketorolac","Potassium Citrate","Allopurinol"],"Strain all urine and increase fluids (about 2.5–3 L/day). NSAIDs treat colic, tamsulosin helps stone passage, and allopurinol prevents uric acid stones."]
+];
+
+/* State */
+const KEY="pts_flash_v1";
+let store={known:{},again:{}};
+try{const s=localStorage.getItem(KEY); if(s) store=JSON.parse(s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+let deck="drugs", order=[], idx=0, flipped=false, listOn=false;
+const $=id=>document.getElementById(id);
+
+function cardId(i){return deck+":"+i;}
+function allItems(){return deck==="drugs"?D:C;}
+
+function buildFilter(){
+  const sel=$("sysFilter");
+  if(deck==="drugs"){
+    sel.style.display="";
+    sel.innerHTML='<option value="ALL">All body systems ('+D.length+')</option>'+
+      Object.keys(SYS).map(k=>{const n=D.filter(d=>d[4]===k).length;return '<option value="'+k+'">'+SYS[k]+' ('+n+')</option>';}).join("")+
+      '<option value="FLAG_H">High-alert medicines only</option><option value="FLAG_N">Not US-marketed / withdrawn only</option>';
+    $("mode").style.display="";
+  } else {
+    sel.style.display="none"; $("mode").style.display="none";
+  }
+}
+
+function filtered(){
+  const q=$("search").value.trim().toLowerCase();
+  const sys=$("sysFilter").value||"ALL";
+  const rev=$("reviewOnly").checked;
+  const items=allItems(); const out=[];
+  items.forEach((d,i)=>{
+    let text, ok=true;
+    if(deck==="drugs"){
+      text=(d[0]+" "+d[1]+" "+d[2]+" "+d[3]).toLowerCase();
+      if(sys==="FLAG_H") ok=d[5].includes("H");
+      else if(sys==="FLAG_N") ok=/[NW]/.test(d[5]);
+      else if(sys!=="ALL") ok=d[4]===sys;
+    } else text=(d[0]+" "+d[1].join(" ")+" "+d[2]).toLowerCase();
+    if(q && !text.includes(q)) ok=false;
+    if(rev && !store.again[cardId(i)]) ok=false;
+    if(ok) out.push(i);
+  });
+  return out;
+}
+
+function rebuild(keepShuffle){
+  order=filtered(); idx=0; flipped=false; render();
+  if(listOn) renderList();
+}
+
+function badges(f){
+  let s="";
+  if(f.includes("H")) s+='<span class="badge H">High-Alert</span>';
+  if(f.includes("N")) s+='<span class="badge N">Not US-marketed</span>';
+  if(f.includes("W")) s+='<span class="badge W">Withdrawn (US)</span>';
+  return s?'<div class="badges">'+s+'</div>':"";
+}
+
+function render(){
+  const fl=$("flash");
+  fl.classList.toggle("flipped",flipped);
+  if(!order.length){
+    fl.innerHTML='<div class="face front"><div class="center"><div class="qmain">No cards match.</div><div class="qsub">Clear the search, change the filter or untick "Review pile only".</div></div></div>';
+    $("counter").textContent="0 / 0"; updateProgress(); return;
+  }
+  const i=order[idx], d=allItems()[i];
+  const st=store.known[cardId(i)]?"✓ Known":(store.again[cardId(i)]?"↻ Review pile":"");
+  let front, back;
+  if(deck==="drugs"){
+    const sys=SYS[d[4]];
+    if($("mode").value==="fwd"){
+      front='<div class="meta"><span class="sys">'+sys+'</span><span>'+st+'</span></div>'+
+        '<div class="center"><div class="qlabel">Name the class, use and nursing point</div><div class="qmain">'+d[0]+'</div>'+badges(d[5])+'</div>'+
+        '<div class="hint">Click, tap or press Space to flip</div>';
+      back='<div class="meta"><span class="sys">'+sys+'</span><span>'+st+'</span></div><h3>'+d[0]+'</h3>'+
+        '<div class="row"><div class="k">Class</div><div class="v">'+d[1]+'</div></div>'+
+        '<div class="row"><div class="k">Uses</div><div class="v">'+d[2]+'</div></div>'+
+        '<div class="pearl"><b>NCLEX nursing point: </b>'+d[3]+'</div>'+badges(d[5]);
+    } else {
+      front='<div class="meta"><span class="sys">'+sys+'</span><span>'+st+'</span></div>'+
+        '<div class="center"><div class="qlabel">Which drug is this?</div>'+
+        '<div class="qmain">'+d[1]+'</div><div class="qsub">Used for: '+d[2]+'</div></div>'+
+        '<div class="hint">Click, tap or press Space to flip</div>';
+      back='<div class="meta"><span class="sys">'+sys+'</span><span>'+st+'</span></div><h3>'+d[0]+'</h3>'+
+        '<div class="row"><div class="k">Class</div><div class="v">'+d[1]+'</div></div>'+
+        '<div class="row"><div class="k">Uses</div><div class="v">'+d[2]+'</div></div>'+
+        '<div class="pearl"><b>NCLEX nursing point: </b>'+d[3]+'</div>'+badges(d[5]);
+    }
+  } else {
+    front='<div class="meta"><span class="sys">Condition '+(i+1)+' of '+C.length+'</span><span>'+st+'</span></div>'+
+      '<div class="center"><div class="qlabel">Name 5 common drugs for</div><div class="qmain">'+d[0]+'</div></div>'+
+      '<div class="hint">Click, tap or press Space to flip</div>';
+    back='<div class="meta"><span class="sys">Condition → Drugs</span><span>'+st+'</span></div><h3>'+d[0]+'</h3>'+
+      '<div class="druglist">'+d[1].map(x=>'<span>'+x+'</span>').join("")+'</div>'+
+      '<div class="pearl"><b>NCLEX nursing point: </b>'+d[2]+'</div>';
+  }
+  fl.innerHTML='<div class="face front">'+front+'</div><div class="face back">'+back+'</div>';
+  $("counter").textContent=(idx+1)+" / "+order.length;
+  fl.setAttribute("aria-label",(flipped?"Answer side. ":"Question side. ")+"Card "+(idx+1)+" of "+order.length);
+  updateProgress();
+}
+
+function updateProgress(){
+  const items=allItems(); let k=0,a=0;
+  items.forEach((_,i)=>{if(store.known[cardId(i)])k++; if(store.again[cardId(i)])a++;});
+  $("progText").textContent="Known: "+k+" / "+items.length+"  ·  Review pile: "+a;
+  $("progBar").style.width=(100*k/items.length)+"%";
+  $("hdrStats").innerHTML="<b>"+D.length+"</b> drug cards<br><b>"+C.length+"</b> condition cards";
+}
+
+function flip(){if(!order.length)return; flipped=!flipped; $("flash").classList.toggle("flipped",flipped); render();}
+function go(n){if(!order.length)return; idx=(idx+n+order.length)%order.length; flipped=false; render();}
+function mark(type){
+  if(!order.length)return;
+  const id=cardId(order[idx]);
+  if(type==="know"){store.known[id]=1; delete store.again[id];}
+  else {store.again[id]=1; delete store.known[id];}
+  save();
+  if($("reviewOnly").checked && type==="know"){order.splice(idx,1); if(idx>=order.length) idx=0; flipped=false; render();}
+  else go(1);
+}
+
+function renderList(){
+  const v=$("listView"); const items=allItems();
+  const ids=filtered();
+  if(deck==="drugs"){
+    v.innerHTML='<table><thead><tr><th>#</th><th>Drug</th><th>Class</th><th>Uses</th><th>NCLEX nursing point</th></tr></thead><tbody>'+
+      ids.map((i,n)=>{const d=items[i];return '<tr><td>'+(n+1)+'</td><td class="nm">'+d[0]+(d[5]?'<br>'+badges(d[5]):'')+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td>'+d[3]+'</td></tr>';}).join("")+'</tbody></table>';
+  } else {
+    v.innerHTML='<table><thead><tr><th>#</th><th>Condition</th><th>Common drugs</th><th>NCLEX nursing point</th></tr></thead><tbody>'+
+      ids.map((i,n)=>{const d=items[i];return '<tr><td>'+(n+1)+'</td><td class="nm">'+d[0]+'</td><td>'+d[1].join(", ")+'</td><td>'+d[2]+'</td></tr>';}).join("")+'</tbody></table>';
+  }
+}
+
+/* Events */
+document.querySelectorAll(".tab[data-deck]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tab[data-deck]").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-selected","false");});
+  b.classList.add("active"); b.setAttribute("aria-selected","true");
+  deck=b.dataset.deck; $("search").value=""; buildFilter(); rebuild();
+}));
+$("listBtn").addEventListener("click",()=>{
+  listOn=!listOn;
+  $("listView").style.display=listOn?"block":"none";
+  $("cardView").style.display=listOn?"none":"block";
+  $("listBtn").classList.toggle("active",listOn);
+  $("listBtn").textContent=listOn?"Back to Flashcards":"List View / Print";
+  if(listOn) renderList();
+});
+$("search").addEventListener("input",()=>rebuild());
+$("sysFilter").addEventListener("change",()=>rebuild());
+$("mode").addEventListener("change",()=>{flipped=false;render();});
+$("reviewOnly").addEventListener("change",()=>rebuild());
+$("shuffleBtn").addEventListener("click",()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} idx=0; flipped=false; render();});
+$("resetBtn").addEventListener("click",()=>{
+  allItems().forEach((_,i)=>{delete store.known[cardId(i)]; delete store.again[cardId(i)];});
+  save(); rebuild();
+});
+$("flash").addEventListener("click",flip);
+$("flipBtn").addEventListener("click",flip);
+$("prevBtn").addEventListener("click",()=>go(-1));
+$("nextBtn").addEventListener("click",()=>go(1));
+$("knowBtn").addEventListener("click",()=>mark("know"));
+$("againBtn").addEventListener("click",()=>mark("again"));
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT"||listOn) return;
+  if(e.code==="Space"){e.preventDefault();flip();}
+  else if(e.key==="ArrowRight") go(1);
+  else if(e.key==="ArrowLeft") go(-1);
+  else if(e.key==="k"||e.key==="K") mark("know");
+  else if(e.key==="r"||e.key==="R") mark("again");
+});
+
+buildFilter(); rebuild();
+</script>
+</body>
+</html>
